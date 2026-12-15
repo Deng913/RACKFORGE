@@ -1,0 +1,664 @@
+{
+  "schema": "rackforge.trace/1.0",
+  "traceId": "RF-14b6bb74",
+  "rulesVersion": "RACK-RULES-1.0.0",
+  "generatedAt": "2026-12-15T10:28:51.860Z",
+  "exportedAt": "2026-12-15T10:29:01.441Z",
+  "approval": {
+    "approved": true,
+    "approver": "张工",
+    "role": "结构工程师",
+    "time": "2026-12-15T10:28:56.278Z",
+    "traceId": "RF-14b6bb74",
+    "schemeId": "B3-L3-C120x50x2.5-U70x50x2.0",
+    "schemeLabel": "安全冗余推荐",
+    "schemeLetter": "A"
+  },
+  "input": {
+    "sceneName": "冷链食品周转库",
+    "warehouse": {
+      "length": 50000,
+      "depth": 30000,
+      "clearHeight": 8000
+    },
+    "pallet": {
+      "length": 1200,
+      "width": 1000,
+      "height": 1400,
+      "weight": 800
+    },
+    "palletsPerBay": 2,
+    "handling": "reach",
+    "aisleWidth": 3200,
+    "targetPositions": 600,
+    "maxLevels": 5,
+    "preference": "safety"
+  },
+  "geo": {
+    "beamLength": 2700,
+    "rackDepth": 1100,
+    "bayPitch": 2790,
+    "levelPitch": 1750,
+    "uprightAlongRow": 90,
+    "baysPerRow": 17,
+    "maxLevels": 4,
+    "maxBlocks": 4,
+    "aisleWidth": 3200,
+    "aisleName": "前移式叉车",
+    "palletsPerBay": 2,
+    "levelHeights": [
+      150,
+      1900,
+      3650,
+      5400
+    ],
+    "usableLength": 49800,
+    "usableHeight": 7700,
+    "usableDepth": 29800
+  },
+  "preference": {
+    "key": "safety",
+    "name": "安全冗余",
+    "safetyWeight": 3.5,
+    "utilSoftCap": 0.8
+  },
+  "selectedScheme": {
+    "letter": "A",
+    "id": "B3-L3-C120x50x2.5-U70x50x2.0",
+    "tag": "recommended",
+    "label": "安全冗余推荐",
+    "beam": {
+      "id": "C120x50x2.5",
+      "label": "C120×50×2.5",
+      "h": 120,
+      "b": 50,
+      "t": 2.5,
+      "A": 550,
+      "I": 1222890.625,
+      "W": 20381.510416666668,
+      "massPerM": 4.317499999999999,
+      "webArea": 287.5
+    },
+    "upright": {
+      "id": "U70x50x2.0",
+      "label": "U70×50×2.0",
+      "h": 70,
+      "b": 50,
+      "t": 2,
+      "A": 464,
+      "Imin": 193818.66666666666,
+      "i": 20.438019563503723,
+      "massPerM": 3.6424
+    },
+    "layout": {
+      "key": "B3-L3",
+      "blocks": 3,
+      "rows": 6,
+      "baysPerRow": 17,
+      "levels": 3,
+      "framesPerRow": 18,
+      "totalFrames": 108,
+      "uprights": 216,
+      "beams": 612,
+      "positions": 612,
+      "zTopBeam": 3650,
+      "minLevelHeight": 150,
+      "rackHeight": 5300,
+      "usedLength": 47520,
+      "usedDepth": 19600,
+      "heightDepthRatio": 4.818181818181818,
+      "needsTopTie": false,
+      "braceTiers": 4,
+      "bayPositions": 102,
+      "spacing": {
+        "rowDepth": 1100,
+        "aisleWidth": 3200,
+        "blockWidth": 2200,
+        "wallMargin": 100,
+        "endMargin": 100,
+        "bayPitch": 2790,
+        "beamLength": 2700,
+        "levelPitch": 1750
+      }
+    },
+    "metrics": {
+      "positions": 612,
+      "targetPositions": 600,
+      "targetRatio": 1.02,
+      "blocks": 3,
+      "rows": 6,
+      "baysPerRow": 17,
+      "levels": 3,
+      "rackHeight": 5300,
+      "usedLength": 47520,
+      "usedDepth": 19600,
+      "floorUtilization": 0.620928,
+      "volumeUtilization": 0.08568,
+      "steelWeight": 15764.95178176889,
+      "totalCost": 157037.71668280446,
+      "costPerPosition": 256.59757627909227,
+      "steelPerPosition": 25.759725133609297,
+      "heightDepthRatio": 4.818181818181818,
+      "maxUtil": 0.7924147634755592
+    },
+    "checks": [
+      {
+        "id": "beam-bend",
+        "rule": "R-09",
+        "name": "横梁抗弯强度",
+        "value": 162.44502651248962,
+        "valueText": "162.4 MPa",
+        "limitText": "≤ 205 MPa",
+        "util": 0.7924147634755592,
+        "ok": true,
+        "calc": "M=3.31 kN·m，W=20.4 cm³"
+      },
+      {
+        "id": "beam-defl",
+        "rule": "R-10",
+        "name": "横梁挠度",
+        "valueText": "7.98 mm",
+        "limitText": "≤ L/200 = 13.5 mm",
+        "util": 0.5914260673998408,
+        "ok": true,
+        "calc": "δ=5w_kL⁴/(384EI)，I=122.3 cm⁴"
+      },
+      {
+        "id": "beam-shear",
+        "rule": "R-11",
+        "name": "横梁抗剪",
+        "valueText": "17.1 MPa",
+        "limitText": "≤ 120 MPa",
+        "util": 0.14217391304347826,
+        "ok": true,
+        "calc": "V=4.91 kN，τ=V/(h_w·t)"
+      },
+      {
+        "id": "upright-stab",
+        "rule": "R-12",
+        "name": "立柱稳定承载力",
+        "valueText": "31.1 kN",
+        "limitText": "≤ φ·A·f = 61.9 kN",
+        "util": 0.503117658905353,
+        "ok": true,
+        "calc": "λ=85.6，φ=0.650（b 类截面）"
+      },
+      {
+        "id": "upright-slender",
+        "rule": "R-12",
+        "name": "立柱长细比",
+        "valueText": "λ = 85.6",
+        "limitText": "≤ 150",
+        "util": 0.5708315637147101,
+        "ok": true,
+        "calc": "计算长度取层间节距 1750 mm"
+      },
+      {
+        "id": "height-depth",
+        "rule": "R-13",
+        "name": "整架高宽比",
+        "valueText": "4.82",
+        "limitText": "≤ 6.0",
+        "util": 0.8030303030303031,
+        "ok": true,
+        "warn": false,
+        "calc": "高宽比在 6.0 以内，无需顶部拉结"
+      },
+      {
+        "id": "capacity",
+        "rule": "R-08",
+        "name": "库位容量满足目标",
+        "valueText": "612 托",
+        "limitText": "≥ 600 托",
+        "util": 0.9803921568627451,
+        "ok": true,
+        "calc": "N_pos = 3区块 × 2排 × 17组 × 3层 × 2托 = 612"
+      }
+    ],
+    "beamResult": {
+      "L": 2700,
+      "Pk": 7848,
+      "Pd": 9810,
+      "M": 3310875,
+      "V": 4905,
+      "sigma": 162.44502651248962,
+      "tau": 17.06086956521739,
+      "delta": 7.984251909897852,
+      "deflLimit": 13.5,
+      "utilBend": 0.7924147634755592,
+      "utilShear": 0.14217391304347826,
+      "utilDefl": 0.5914260673998408,
+      "ok": true
+    },
+    "uprightResult": {
+      "payloadPerUpright": 23544,
+      "selfWeight": 189.3793032,
+      "N": 31128.75516384,
+      "effectiveLength": 1750,
+      "lambda": 85.62473455720651,
+      "phi": 0.6504596350604364,
+      "capacity": 61871.72048694871,
+      "util": 0.503117658905353,
+      "phiCurve": "b",
+      "slendernessOk": true,
+      "ok": true
+    },
+    "warnings": [],
+    "bom": {
+      "items": [
+        {
+          "totalWeight": 4169.819519999999,
+          "cost": 40864.23129599999,
+          "note": "",
+          "key": "upright",
+          "name": "立柱",
+          "spec": "U70×50×2.0 · H=5300 mm",
+          "qty": 216,
+          "unit": "根",
+          "unitWeight": 19.304719999999996,
+          "unitPrice": 9.8,
+          "pricing": "weight"
+        },
+        {
+          "totalWeight": 7134.236999999998,
+          "cost": 65634.98039999999,
+          "note": "",
+          "key": "beam",
+          "name": "横梁",
+          "spec": "C120×50×2.5 · L=2700 mm",
+          "qty": 612,
+          "unit": "根",
+          "unitWeight": 11.657249999999998,
+          "unitPrice": 9.2,
+          "pricing": "weight"
+        },
+        {
+          "totalWeight": 4460.895261768892,
+          "cost": 42378.50498680447,
+          "note": "",
+          "key": "brace",
+          "name": "框架斜撑组件",
+          "spec": "L40×4 角钢 · 每片 4 道",
+          "qty": 432,
+          "unit": "组",
+          "unitWeight": 10.326146439279842,
+          "unitPrice": 9.5,
+          "pricing": "weight"
+        },
+        {
+          "totalWeight": 0,
+          "cost": 2592,
+          "note": "",
+          "key": "anchor",
+          "name": "地脚膨胀螺栓",
+          "spec": "M12 × 120",
+          "qty": 432,
+          "unit": "套",
+          "unitPrice": 6,
+          "pricing": "piece"
+        },
+        {
+          "totalWeight": 0,
+          "cost": 2448,
+          "note": "",
+          "key": "safetyPin",
+          "name": "横梁安全销",
+          "spec": "弹簧销 φ8",
+          "qty": 1224,
+          "unit": "个",
+          "unitPrice": 2,
+          "pricing": "piece"
+        },
+        {
+          "totalWeight": 0,
+          "cost": 3120,
+          "note": "",
+          "key": "protector",
+          "name": "立柱防撞护栏",
+          "spec": "L 型 400 mm",
+          "qty": 12,
+          "unit": "个",
+          "unitPrice": 260,
+          "pricing": "piece"
+        }
+      ],
+      "totalWeight": 15764.95178176889,
+      "totalCost": 157037.71668280446,
+      "currency": "CNY",
+      "steelWeight": 15764.95178176889,
+      "costPerPosition": 256.59757627909227,
+      "steelPerPosition": 25.759725133609297
+    }
+  },
+  "alternatives": [
+    {
+      "letter": "A",
+      "id": "B3-L3-C120x50x2.5-U70x50x2.0",
+      "tag": "recommended",
+      "label": "安全冗余推荐",
+      "positions": 612,
+      "totalCost": 157037.71668280446,
+      "totalWeight": 15764.95178176889,
+      "maxUtil": 0.7924147634755592
+    },
+    {
+      "letter": "B",
+      "id": "B3-L4-C120x50x2.5-U70x50x2.0",
+      "tag": "alternative",
+      "label": "备选方案",
+      "positions": 816,
+      "totalCost": 205979.57628950555,
+      "totalWeight": 20635.081797211114,
+      "maxUtil": 0.7924147634755592
+    },
+    {
+      "letter": "C",
+      "id": "B4-L3-C120x50x2.5-U70x50x2.0",
+      "tag": "alternative",
+      "label": "备选方案",
+      "positions": 816,
+      "totalCost": 209383.62224373926,
+      "totalWeight": 21019.935709025187,
+      "maxUtil": 0.7924147634755592
+    }
+  ],
+  "review": {
+    "verdict": "pending_human_approval",
+    "verdictText": "待工程师审批",
+    "mandatoryCount": 6,
+    "passedCount": 6,
+    "failed": [],
+    "warnings": [],
+    "warningItems": [],
+    "approvalRequired": true,
+    "approverNote": "安全相关设计方案坚持「人在回路」：智能体仅提供方案与校核依据，须由工程师在系统内审批后方可导出审批版方案书。",
+    "ruleCatalog": [
+      {
+        "id": "R-01",
+        "name": "货架进深",
+        "expr": "D_rack = 托盘进深 + 100 mm"
+      },
+      {
+        "id": "R-02",
+        "name": "横梁长度",
+        "expr": "L_beam = n × 托盘长 + (n+1) × 100 mm"
+      },
+      {
+        "id": "R-03",
+        "name": "层间节距",
+        "expr": "P_y = 货物高度 + 350 mm（200 提升净空 + 150 横梁高度余量）；z_i = 150 + (i-1)P_y"
+      },
+      {
+        "id": "R-04",
+        "name": "顶层立柱余量",
+        "expr": "H_rack = z_N + 货物高度 + 250 mm；H_rack + 300 ≤ 净高"
+      },
+      {
+        "id": "R-05",
+        "name": "每排组数",
+        "expr": "m = ⌊(L - 2×100 - 90) / (L_beam + 90)⌋"
+      },
+      {
+        "id": "R-06",
+        "name": "布局宽度",
+        "expr": "W_used = k×2×D_rack + (k+1)×A + 2×100 ≤ 库区进深"
+      },
+      {
+        "id": "R-07",
+        "name": "通道宽度",
+        "expr": "按搬运设备取值：前移式 3200 / 平衡重 4000 / 堆高机 2400 / 手动 2000 mm"
+      },
+      {
+        "id": "R-08",
+        "name": "库位容量",
+        "expr": "N_pos = k × 2排 × m组 × N层 × n托/组"
+      },
+      {
+        "id": "R-09",
+        "name": "横梁抗弯",
+        "expr": "σ = M/W ≤ 205 MPa，M = wL²/8，荷载含 1.25 动力系数"
+      },
+      {
+        "id": "R-10",
+        "name": "横梁挠度",
+        "expr": "δ = 5w_kL⁴/(384EI) ≤ L/200（采用标准值）"
+      },
+      {
+        "id": "R-11",
+        "name": "横梁抗剪",
+        "expr": "τ = V/(h_w·t) ≤ 120 MPa"
+      },
+      {
+        "id": "R-12",
+        "name": "立柱稳定",
+        "expr": "N/(φ·A) ≤ 205 MPa，φ 按 GB 50017 b 类截面；λ = P_y/i ≤ 150"
+      },
+      {
+        "id": "R-13",
+        "name": "整架高宽比",
+        "expr": "H_rack / D_rack ≤ 6.0，超出则须设顶部拉结（自动计入 BOM 并提示）"
+      },
+      {
+        "id": "R-14",
+        "name": "连接与锚固",
+        "expr": "每立柱 2 套地脚螺栓；每根横梁 2 个安全销；每区块 4 个防撞护栏"
+      },
+      {
+        "id": "R-15",
+        "name": "造价估算",
+        "expr": "按分项重量×加工单价 + 附件计件单价汇总"
+      },
+      {
+        "id": "R-16",
+        "name": "适用范围（明确不做）",
+        "expr": "不含抗震验算、疲劳验算、叉车碰撞动力分析、消防喷淋布置"
+      }
+    ]
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "code": "REQ",
+      "agentName": "需求解析智能体",
+      "owner": "P0",
+      "stage": "契约期",
+      "status": "done",
+      "title": "需求解析与边界校验",
+      "summary": "库区 50×30×8 m；托盘 1200×1000×1400 mm / 800 kg；目标 600 托；前移式叉车通道 3200 mm；偏好「safety」。",
+      "data": {
+        "input": {
+          "sceneName": "冷链食品周转库",
+          "warehouse": {
+            "length": 50000,
+            "depth": 30000,
+            "clearHeight": 8000
+          },
+          "pallet": {
+            "length": 1200,
+            "width": 1000,
+            "height": 1400,
+            "weight": 800
+          },
+          "palletsPerBay": 2,
+          "handling": "reach",
+          "aisleWidth": 3200,
+          "targetPositions": 600,
+          "maxLevels": 5,
+          "preference": "safety"
+        },
+        "derived": {
+          "beamLength": 2700,
+          "rackDepth": 1100,
+          "bayPitch": 2790,
+          "levelPitch": 1750,
+          "baysPerRow": 17,
+          "maxLevels": 4,
+          "maxBlocks": 4
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "code": "LAYOUT",
+      "agentName": "布局生成智能体",
+      "owner": "P1",
+      "stage": "垂直切片",
+      "status": "done",
+      "title": "布局空间枚举",
+      "summary": "每排可布 17 组（横梁 2700 mm、组距 2790 mm），最多 4 个双排区块 × 4 层；理论极限 1088 托位。",
+      "data": {
+        "baysPerRow": 17,
+        "maxBlocks": 4,
+        "maxLevels": 4,
+        "maxPositions": 1088,
+        "formula": "N_max = 4 × 2 × 17 × 4 × 2 = 1088"
+      }
+    },
+    {
+      "seq": 3,
+      "code": "CHECK",
+      "agentName": "结构校核智能体",
+      "owner": "P1",
+      "stage": "并行开发",
+      "status": "done",
+      "title": "结构校核与截面匹配",
+      "summary": "枚举 4 个容量达标布局，评估 120 组【梁×柱】截面组合；4 个布局存在满足利用率上限（≤80%）的组合。",
+      "data": {
+        "layoutsEvaluated": 4,
+        "combosEvaluated": 120,
+        "feasibleLayouts": 4,
+        "totalFeasibleSchemes": 4,
+        "utilSoftCap": 0.8
+      }
+    },
+    {
+      "seq": 4,
+      "code": "OPT",
+      "agentName": "优化决策智能体",
+      "owner": "P1",
+      "stage": "并行开发",
+      "status": "done",
+      "title": "方案择优（安全冗余）",
+      "summary": "推荐「3 区块 × 17 组 × 3 层」+ C120×50×2.5 / U70×50×2.0：612 托位、用钢 15.76 t、估算造价 15.70 万元、单托位 257 元。",
+      "data": {
+        "preference": {
+          "key": "safety",
+          "name": "安全冗余",
+          "safetyWeight": 3.5,
+          "utilSoftCap": 0.8
+        },
+        "schemeCount": 3,
+        "recommended": {
+          "id": "B3-L3-C120x50x2.5-U70x50x2.0",
+          "blocks": 3,
+          "baysPerRow": 17,
+          "levels": 3,
+          "positions": 612,
+          "beam": "C120×50×2.5",
+          "upright": "U70×50×2.0",
+          "steelWeight": 15764.95178176889,
+          "totalCost": 157037.71668280446,
+          "maxUtil": 0.7924147634755592
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "code": "REVIEW",
+      "agentName": "合规评审智能体",
+      "owner": "P4",
+      "stage": "里程碑",
+      "status": "done",
+      "title": "独立合规评审",
+      "summary": "强制规则 6/6 通过；结论：待工程师审批（人在回路）。",
+      "data": {
+        "verdict": "pending_human_approval",
+        "mandatoryCount": 6,
+        "passedCount": 6,
+        "warnings": []
+      }
+    }
+  ],
+  "ruleCatalog": [
+    {
+      "id": "R-01",
+      "name": "货架进深",
+      "expr": "D_rack = 托盘进深 + 100 mm"
+    },
+    {
+      "id": "R-02",
+      "name": "横梁长度",
+      "expr": "L_beam = n × 托盘长 + (n+1) × 100 mm"
+    },
+    {
+      "id": "R-03",
+      "name": "层间节距",
+      "expr": "P_y = 货物高度 + 350 mm（200 提升净空 + 150 横梁高度余量）；z_i = 150 + (i-1)P_y"
+    },
+    {
+      "id": "R-04",
+      "name": "顶层立柱余量",
+      "expr": "H_rack = z_N + 货物高度 + 250 mm；H_rack + 300 ≤ 净高"
+    },
+    {
+      "id": "R-05",
+      "name": "每排组数",
+      "expr": "m = ⌊(L - 2×100 - 90) / (L_beam + 90)⌋"
+    },
+    {
+      "id": "R-06",
+      "name": "布局宽度",
+      "expr": "W_used = k×2×D_rack + (k+1)×A + 2×100 ≤ 库区进深"
+    },
+    {
+      "id": "R-07",
+      "name": "通道宽度",
+      "expr": "按搬运设备取值：前移式 3200 / 平衡重 4000 / 堆高机 2400 / 手动 2000 mm"
+    },
+    {
+      "id": "R-08",
+      "name": "库位容量",
+      "expr": "N_pos = k × 2排 × m组 × N层 × n托/组"
+    },
+    {
+      "id": "R-09",
+      "name": "横梁抗弯",
+      "expr": "σ = M/W ≤ 205 MPa，M = wL²/8，荷载含 1.25 动力系数"
+    },
+    {
+      "id": "R-10",
+      "name": "横梁挠度",
+      "expr": "δ = 5w_kL⁴/(384EI) ≤ L/200（采用标准值）"
+    },
+    {
+      "id": "R-11",
+      "name": "横梁抗剪",
+      "expr": "τ = V/(h_w·t) ≤ 120 MPa"
+    },
+    {
+      "id": "R-12",
+      "name": "立柱稳定",
+      "expr": "N/(φ·A) ≤ 205 MPa，φ 按 GB 50017 b 类截面；λ = P_y/i ≤ 150"
+    },
+    {
+      "id": "R-13",
+      "name": "整架高宽比",
+      "expr": "H_rack / D_rack ≤ 6.0，超出则须设顶部拉结（自动计入 BOM 并提示）"
+    },
+    {
+      "id": "R-14",
+      "name": "连接与锚固",
+      "expr": "每立柱 2 套地脚螺栓；每根横梁 2 个安全销；每区块 4 个防撞护栏"
+    },
+    {
+      "id": "R-15",
+      "name": "造价估算",
+      "expr": "按分项重量×加工单价 + 附件计件单价汇总"
+    },
+    {
+      "id": "R-16",
+      "name": "适用范围（明确不做）",
+      "expr": "不含抗震验算、疲劳验算、叉车碰撞动力分析、消防喷淋布置"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "checkedAt": "2026-12-15T10:29:12.041Z",
+  "base": "http://127.0.0.1:5173/",
+  "results": [
+    {
+      "name": "首屏自动完成设计",
+      "pass": true,
+      "extra": "RF-b3d7cb10 / 3 schemes"
+    },
+    {
+      "name": "校核页显示强制规则全部通过",
+      "pass": true,
+      "extra": ""
+    },
+    {
+      "name": "清单页显示 BOM 明细",
+      "pass": true,
+      "extra": ""
+    },
+    {
+      "name": "日志页显示 5 个智能体交接记录",
+      "pass": true,
+      "extra": ""
+    },
+    {
+      "name": "切换方案 B 生效",
+      "pass": true,
+      "extra": "scheme={\"tag\":\"alternative\",\"label\":\"备选方案\",\"pos\":1512,\"cost\":421471.90939680295}"
+    },
+    {
+      "name": "应力着色开启并显示图例",
+      "pass": true,
+      "extra": ""
+    },
+    {
+      "name": "点击三维构件显示拾取卡片",
+      "pass": true,
+      "extra": "× 横梁 · C140×60×2.5 横梁 C140×60×2.5 第4区块·后排 · 第13组 · 第3层 · 跨度 "
+    },
+    {
+      "name": "冷链预设生成方案并出现高宽比提示",
+      "pass": true,
+      "extra": "整架高宽比 7.83 超过 6.0：已计入顶部拉结件，安装时须可靠连墙/排间拉结"
+    },
+    {
+      "name": "一句话需求解析并回填表单",
+      "pass": true,
+      "extra": "length=50, target=600, pref=safety"
+    },
+    {
+      "name": "按解析后的需求重新运行成功",
+      "pass": true,
+      "extra": "warnings=0"
+    },
+    {
+      "name": "工程师审批写入状态并更新界面",
+      "pass": true,
+      "extra": "RF-14b6bb74"
+    },
+    {
+      "name": "视口徽标更新为已审批",
+      "pass": true,
+      "extra": ""
+    },
+    {
+      "name": "导出方案书 Markdown（含审批信息）",
+      "pass": true,
+      "extra": "RACKFORGE-方案书-RF-14b6bb74-方案A.md / 2994 chars"
+    },
+    {
+      "name": "导出 BOM CSV",
+      "pass": true,
+      "extra": "RACKFORGE-BOM-RF-14b6bb74-方案A.csv / 8 lines"
+    },
+    {
+      "name": "导出溯源包 JSON",
+      "pass": true,
+      "extra": "RACKFORGE-溯源包-RF-14b6bb74.json"
+    },
+    {
+      "name": "生成打印版方案书并调用打印",
+      "pass": true,
+      "extra": "5644 chars"
+    },
+    {
+      "name": "规则库弹窗展示 16 条规则",
+      "pass": true,
+      "extra": "rows=16"
+    },
+    {
+      "name": "非法输入被拦截并给出可读原因",
+      "pass": true,
+      "extra": "code=INVALID_INPUT"
+    },
+    {
+      "name": "恢复默认后重新生成可行方案",
+      "pass": true,
+      "extra": "RF-b3d7cb10"
+    },
+    {
+      "name": "空间不足时返回 NO_LAYOUT 并给出建议",
+      "pass": true,
+      "extra": "code=NO_LAYOUT"
+    },
+    {
+      "name": "全程无未捕获页面错误",
+      "pass": true,
+      "extra": ""
+    }
+  ]
+}
