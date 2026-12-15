@@ -4,6 +4,7 @@
 > 智能设计理论与应用课程期末大作业（真实生活 + 产业场景方向）
 
 **在线体验**：https://rackforge-design.app.workbuddy.host/?sharecode=O73HH6MBR2
+**GitHub 仓库**：https://github.com/Deng913/RACKFORGE
 
 ---
 
