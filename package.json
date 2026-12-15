@@ -1,0 +1,29 @@
+{
+  "name": "rackforge",
+  "version": "1.0.0",
+  "description": "智架工坊 RACKFORGE · 模块化仓储货架智能设计系统（智能设计理论与应用课程期末大作业）",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/run_tests.mjs",
+    "serve": "node scripts/serve.mjs",
+    "ui-check": "node scripts/ui_check.mjs",
+    "evidence": "node scripts/gen_evidence.mjs"
+  },
+  "keywords": [
+    "warehouse-racking",
+    "parametric-design",
+    "multi-agent",
+    "intelligent-design"
+  ],
+  "author": "RACKFORGE Team",
+  "license": "MIT",
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "playwright-core": "^1.49.1"
+  }
+}

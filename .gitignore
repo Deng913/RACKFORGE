@@ -1,0 +1,26 @@
+# 依赖与运行环境
+node_modules/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# 构建产物
+dist/
+site/
+output/
+*.log
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.bak
+
+# 证据日志保留
+!docs/evidence/test-run.log
