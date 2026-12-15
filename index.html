@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智架工坊 RACKFORGE · 模块化仓储货架智能设计系统</title>
+  <meta name="description" content="智架工坊 RACKFORGE：面向仓储物流产业的模块化货架智能设计系统，五个智能体协同完成需求解析、布局生成、结构校核、优化择优与合规评审，输出可审批、可追溯的方案书与 BOM。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230d141c'/%3E%3Cpath d='M8 31V13l6-3v21M17 31V8l6 3v20M26 31V13l6-3v21' stroke='%23ffb020' stroke-width='3' fill='none'/%3E%3Cpath d='M7 20h26M7 26h26' stroke='%2335d0ba' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <rect x="1" y="1" width="38" height="38" rx="9" fill="#101a24" stroke="rgba(255,176,32,.45)"/>
+            <path d="M9 31V14l5.5-2.6V31M17.2 31V8.5l5.6 2.6V31M25.4 31V14l5.6-2.6V31" stroke="#ffb020" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+            <path d="M8 18.4h24M8 24h24" stroke="#35d0ba" stroke-width="1.8" opacity=".9"/>
+            <path d="M12.5 18.4v3.2M21 18.4v3.2M29.5 18.4v3.2" stroke="#0d141c" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">智架工坊 <span>RACKFORGE</span></div>
+          <div class="brand-sub">模块化仓储货架 · 多智能体协同设计系统</div>
+        </div>
+      </div>
+
+      <div class="pipeline" id="pipeline" aria-label="多智能体协作流水线"></div>
+
+      <div class="top-actions">
+        <span class="top-status"><i class="dot"></i> 5 Agents · 人在回路</span>
+        <button type="button" class="top-chip" id="btnRules" title="查看设计规则库">
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 3.2c0-.5.4-.9.9-.9h3.2c.7 0 1.4.3 1.9.9.5-.6 1.2-.9 1.9-.9h3.2c.5 0 .9.4.9.9v9.2c0 .4-.3.6-.7.5-.8-.2-2-.3-2.9-.2-.5 0-1 .2-1.4.5-.4-.3-.9-.4-1.4-.5-.9-.1-2.1 0-2.9.2-.4.1-.7-.1-.7-.5V3.2z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 3.7v8.7" stroke="currentColor" stroke-width="1.1"/></svg>
+          规则库 <span class="mono">v1.0.0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel left" id="leftPanel">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">DESIGN BRIEF</div>
+            <h1>设计任务书</h1>
+          </div>
+          <button type="button" class="link-btn" id="btnReset" title="恢复默认参数">恢复默认</button>
+        </div>
+
+        <div class="preset-grid" id="presetGrid"></div>
+
+        <div class="nl-box">
+          <label class="field-label" for="nlInput">一句话需求 <span class="tag-ai">需求解析智能体</span></label>
+          <textarea id="nlInput" rows="2" placeholder="例：长60米宽40米高9米，存1200托1200×1000×1500的托盘，单托1吨，用前移式叉车"></textarea>
+          <div class="nl-actions">
+            <button type="button" class="btn btn-teal sm" id="btnParse">解析并填入表单</button>
+            <span class="nl-hint" id="nlParsedHint"></span>
+          </div>
+          <div class="nl-result" id="nlResult" hidden></div>
+        </div>
+
+        <form id="designForm" autocomplete="off" novalidate>
+          <section class="form-section">
+            <div class="section-cap"><span class="cap-index">01</span> 仓库空间 <span class="cap-note">净尺寸 / m</span></div>
+            <div class="field-grid cols-3">
+              <label class="field"><span>长度</span><div class="input-wrap"><input type="number" step="0.5" min="5" max="300" data-field="warehouse.length" data-scale="0.001" /><i>m</i></div></label>
+              <label class="field"><span>进深</span><div class="input-wrap"><input type="number" step="0.5" min="5" max="200" data-field="warehouse.depth" data-scale="0.001" /><i>m</i></div></label>
+              <label class="field"><span>净高</span><div class="input-wrap"><input type="number" step="0.5" min="3" max="30" data-field="warehouse.clearHeight" data-scale="0.001" /><i>m</i></div></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-cap"><span class="cap-index">02</span> 托盘货物 <span class="cap-note">mm / kg</span></div>
+            <div class="field-grid cols-3">
+              <label class="field"><span>托盘长</span><div class="input-wrap"><input type="number" step="10" data-field="pallet.length" /><i>mm</i></div></label>
+              <label class="field"><span>托盘宽</span><div class="input-wrap"><input type="number" step="10" data-field="pallet.width" /><i>mm</i></div></label>
+              <label class="field"><span>含货高</span><div class="input-wrap"><input type="number" step="10" data-field="pallet.height" /><i>mm</i></div></label>
+            </div>
+            <div class="field-grid cols-2 gap-top">
+              <label class="field"><span>单托重量</span><div class="input-wrap"><input type="number" step="10" data-field="pallet.weight" /><i>kg</i></div></label>
+              <label class="field"><span>每跨托盘数</span>
+                <div class="input-wrap select-wrap"><select data-field="palletsPerBay"><option value="2">2 托 / 跨</option><option value="1">1 托 / 跨</option></select></div>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-cap"><span class="cap-index">03</span> 作业与目标</div>
+            <div class="field-grid cols-2">
+              <label class="field"><span>搬运设备</span>
+                <div class="input-wrap select-wrap">
+                  <select data-field="handling">
+                    <option value="reach">前移式叉车</option>
+                    <option value="counterbalance">平衡重叉车</option>
+                    <option value="stacker">步行堆高机</option>
+                    <option value="manual">手动搬运车</option>
+                  </select>
+                </div>
+              </label>
+              <label class="field"><span>通道宽度</span><div class="input-wrap"><input type="number" step="50" data-field="aisleWidth" /><i>mm</i></div></label>
+            </div>
+            <div class="field-grid cols-2 gap-top">
+              <label class="field"><span>目标库位数</span><div class="input-wrap"><input type="number" step="10" data-field="targetPositions" /><i>托</i></div></label>
+              <label class="field"><span>层数上限</span><div class="input-wrap"><input type="number" step="1" min="1" max="8" data-field="maxLevels" /><i>层</i></div></label>
+            </div>
+            <div class="pref-row">
+              <span class="field-label">优化偏好</span>
+              <div class="segmented" id="prefSeg" role="group" aria-label="优化偏好">
+                <button type="button" data-pref="balanced">均衡</button>
+                <button type="button" data-pref="cost">成本</button>
+                <button type="button" data-pref="safety">安全</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-error" id="formError" hidden></div>
+
+          <button type="submit" class="btn-run" id="btnRun">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10.9 1.8 3.6 11h5l-1.2 7.2L15.9 8h-5.2l.2-6.2z" fill="currentColor"/></svg>
+            <span class="btn-run-text">启动智能设计</span>
+            <span class="btn-run-meta">5 个智能体协同</span>
+          </button>
+          <p class="footnote">输出为课程教学演示用简化校核结果，不替代持证结构工程师的正式设计文件。</p>
+        </form>
+      </aside>
+
+      <section class="stage" id="stage">
+        <div class="viewport" id="viewport">
+          <canvas id="sceneCanvas"></canvas>
+          <div class="vp-head" id="vpHead"></div>
+          <div class="vp-tools">
+            <div class="tool-row" id="viewSeg">
+              <button type="button" data-view="iso" class="active">轴测</button>
+              <button type="button" data-view="front">正视</button>
+              <button type="button" data-view="side">侧视</button>
+              <button type="button" data-view="top">俯视</button>
+              <button type="button" class="tool-icon" data-view="reset" title="重置视角" aria-label="重置视角">
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 8a5 5 0 1 1 1.5 3.6M3 12V8.4h3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="tool-row tools-2">
+              <label class="mini-slider" title="仅影响三维显示，用于查看各层构造"><span>层间展开</span><input type="range" id="explodeRange" min="0" max="1" step="0.01" value="0" /></label>
+              <button type="button" class="toggle-chip" id="btnStress" aria-pressed="false"><i></i> 应力着色</button>
+            </div>
+          </div>
+          <div class="vp-legend" id="vpLegend"></div>
+          <div class="pick-card" id="pickCard" hidden></div>
+          <div class="vp-empty" id="vpEmpty" hidden></div>
+          <div class="vp-scan" aria-hidden="true"></div>
+        </div>
+        <div class="kpi-strip" id="kpiStrip"></div>
+      </section>
+
+      <aside class="panel right" id="rightPanel">
+        <div class="tabs" id="tabs" role="tablist">
+          <button type="button" data-tab="scheme" class="active" role="tab">方案</button>
+          <button type="button" data-tab="checks" role="tab">校核</button>
+          <button type="button" data-tab="bom" role="tab">清单</button>
+          <button type="button" data-tab="log" role="tab">日志</button>
+        </div>
+        <div class="tab-content" id="tabContent"></div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left" id="statusLeft"></div>
+      <div class="status-right" id="statusRight"></div>
+    </footer>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+  <div id="printRoot" class="print-root"></div>
+  <script src="./dist/app.bundle.js"></script>
+</body>
+</html>
