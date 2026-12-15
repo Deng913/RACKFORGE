@@ -1,0 +1,480 @@
+{
+  "meta": {
+    "project": "智架工坊 RACKFORGE",
+    "course": "智能设计理论与应用 · 期末大作业",
+    "rulesVersion": "RACK-RULES-1.0.0",
+    "updatedAt": "2026-12-15",
+    "convention": "本文件是任务清单唯一真相：编号 T-001…T-024；每条任务必须挂交付物、可验证验收标准、关联自动测试与证据文件；证据卡位于 docs/evidence/T-0xx.md（由 scripts/gen_evidence.mjs 生成）。",
+    "owners": {
+      "P0": "主控 / 架构（组长）：契约、任务拆解、门禁、合入、评审确认",
+      "P1": "设计内核：规则、几何、力学、优化、BOM、测试",
+      "P2": "交互前端：三维场景、任务书、结果面板、导出/审批交互",
+      "P3": "平台与数据：构建部署、可观测性、导出/溯源包、文档站",
+      "P4": "独立评审：由 P0/P3 在里程碑轮值，只审不改"
+    },
+    "phases": ["S1 需求与调研", "S2 规则与内核", "S3 智能体编排", "S4 可视化与交互", "S5 工程化与测试", "S6 评审与交付"],
+    "gates": {
+      "G1": "需求规格 + 规则库冻结（T-001…T-005 完成）",
+      "G2": "内核测试 24/24 + 流水线可复现（T-006…T-012、T-018 完成）",
+      "G3": "页面冒烟 21/21 + 部署可访问 + 文档/评审/答辩材料齐全（其余任务完成）"
+    }
+  },
+  "tasks": [
+    {
+      "id": "T-001",
+      "title": "仓储货架场景调研与用户画像",
+      "phase": "S1 需求与调研",
+      "week": 1,
+      "owner": "P1",
+      "support": "P0",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-01",
+      "deliverables": ["docs/specs/spec.md#使用者", "docs/specs/spec.md#他们的真实痛点"],
+      "acceptance": [
+        "明确 3 类目标用户（方案工程师 / 物流规划人员 / 评审师生）及其现有工作方式",
+        "列出 4 条真实痛点，全部对应到后续功能或范围外条目",
+        "给出「8 分钟独立完成一次完整设计」的首版成功判据"
+      ],
+      "tests": [],
+      "evidence": ["docs/specs/spec.md"]
+    },
+    {
+      "id": "T-002",
+      "title": "参考对象与竞品分析（5 个对象）",
+      "phase": "S1 需求与调研",
+      "week": 1,
+      "owner": "P1",
+      "support": "P0",
+      "priority": "P1",
+      "status": "done",
+      "completedAt": "2026-12-01",
+      "deliverables": ["docs/specs/refs.md"],
+      "acceptance": [
+        "覆盖 5 类参考对象：厂家手册+Excel、仓储仿真/CAD、参数化工具、通用生成式 AI、工业智能设计趋势报告",
+        "每个对象写清「它怎么解决」与「与本项目关键差异」",
+        "提炼 5 条可吸收的设计原则并落到具体文件（规则库、视口、traceId 等）"
+      ],
+      "tests": [],
+      "evidence": ["docs/specs/refs.md"]
+    },
+    {
+      "id": "T-003",
+      "title": "需求规格冻结与范围边界（做什么 / 不做什么 / 失败边界）",
+      "phase": "S1 需求与调研",
+      "week": 1,
+      "owner": "P0",
+      "support": "P1",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-02",
+      "deliverables": ["docs/specs/spec.md", "项目说明.md"],
+      "acceptance": [
+        "写出 7 条用户可完成的动作（输入/预设/一句话解析 → 三维查看 → 校核 → 导出 → 审批）",
+        "明确 6 条不做项及原因（抗震疲劳、自由建模、账号云存储、自动下单、其他货架类型、真实大模型 API）",
+        "失败边界覆盖 INVALID_INPUT / NO_LAYOUT / NO_SECTION / 重复点击 / 审批后修改"
+      ],
+      "tests": ["T-15", "T-16", "T-17", "T-18"],
+      "evidence": ["docs/specs/spec.md", "docs/evidence/screenshots/15_invalid_input.png", "docs/evidence/screenshots/16_no_layout.png"]
+    },
+    {
+      "id": "T-004",
+      "title": "规则知识组件 RACK-RULES-1.0.0（16 条规则 + 截面/单价/限值）",
+      "phase": "S2 规则与内核",
+      "week": 1,
+      "owner": "P1",
+      "support": "P0",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-03",
+      "deliverables": ["src/core/rules.js", "docs/design/rules.md"],
+      "acceptance": [
+        "规则库独立于代码逻辑，带版本号 RACK-RULES-1.0.0 与规则目录 RULE_CATALOG（16 条 R-01…R-16）",
+        "按类别分组：几何与布局 8 条（R-01…R-08）、结构校核 5 条（R-09…R-13）、构造与造价 2 条（R-14/R-15）、边界声明 1 条（R-16）",
+        "规则编号可被校核项、评审项与方案书引用；界面「规则库」弹窗可查看全部 16 条"
+      ],
+      "tests": ["T-24"],
+      "evidence": ["src/core/rules.js", "docs/design/rules.md", "docs/evidence/screenshots/14_rules_modal.png"]
+    },
+    {
+      "id": "T-005",
+      "title": "截面库与 GB 50017 稳定系数（6 种横梁 + 5 种立柱）",
+      "phase": "S2 规则与内核",
+      "week": 1,
+      "owner": "P1",
+      "support": "P0",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-03",
+      "deliverables": ["src/core/sections.js", "docs/design/rules.md#截面库"],
+      "acceptance": [
+        "C100×50×2.0…C180×70×3.5 共 6 种横梁、U70×50×2.0…U120×80×3.0 共 5 种立柱，含 A/I/W/i 与线重",
+        "stabilityFactor(λ) 实现 GB 50017 b 类截面曲线，λ 增大时 φ 单调下降",
+        "默认 C140×60×2.5 横梁 σ=145.6 MPa、δ=6.13 mm；薄弱 C100×50×2.0 σ=319.9 MPa 被拦截"
+      ],
+      "tests": ["T-03", "T-04", "T-05"],
+      "evidence": ["src/core/sections.js", "docs/design/rules.md"]
+    },
+    {
+      "id": "T-006",
+      "title": "输入校验与几何推导内核（布局常量 R-01…R-08）",
+      "phase": "S2 规则与内核",
+      "week": 2,
+      "owner": "P1",
+      "support": "P0",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-05",
+      "deliverables": ["src/core/layout.js", "docs/design/design.md#契约-2-布局推导"],
+      "acceptance": [
+        "validateInput 对越界/非数值输入返回字段级错误，不静默截断",
+        "默认输入推导：L_beam=2700 mm、D_rack=1100 mm、bayPitch=2790 mm、沿长 21 组/排、沿深 5 区块/3 层（推荐方案）",
+        "每跨 1 托 + 手动搬运车等边界组合走独立分支并通过（T-19）"
+      ],
+      "tests": ["T-01", "T-02", "T-19"],
+      "evidence": ["src/core/layout.js", "docs/design/design.md"]
+    },
+    {
+      "id": "T-007",
+      "title": "力学校核内核（横梁抗弯/挠度/抗剪 + 立柱稳定）",
+      "phase": "S2 规则与内核",
+      "week": 2,
+      "owner": "P1",
+      "support": "P0",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-06",
+      "deliverables": ["src/core/mechanics.js", "docs/design/rules.md#计算公式"],
+      "acceptance": [
+        "横梁按简支梁计算：M=wL²/8（含 1.25 动力系数）、δ=5w_kL⁴/(384EI)≤L/200、τ=V/(2·t_w·h_w)",
+        "立柱按轴压 + b 类截面稳定：默认 U70×50×2.0 λ=90.5、φ=0.618、N=38867 N、利用率 0.662",
+        "任一强制项超限即判定该截面组合不可行，并由优化器记录跳过原因"
+      ],
+      "tests": ["T-03", "T-04", "T-05"],
+      "evidence": ["src/core/mechanics.js", "docs/design/rules.md", "docs/evidence/screenshots/02_checks.png", "docs/evidence/screenshots/05_stress_coloring.png"]
+    },
+    {
+      "id": "T-008",
+      "title": "方案优化器（5 布局 × 30 截面组合枚举 + 偏好评分 + 三方案输出）",
+      "phase": "S2 规则与内核",
+      "week": 2,
+      "owner": "P1",
+      "support": "P0",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-07",
+      "deliverables": ["src/core/optimizer.js", "docs/design/design.md#契约-4-优化与评分"],
+      "acceptance": [
+        "默认场景评估 5 个布局、150 个截面组合，输出 3 套方案：均衡推荐 1260 托/35.60 t/¥351,226.6/maxUtil 0.710；备选 1512 托/42.72 t/maxUtil 0.710；备选 1344 托/37.34 t/maxUtil 0.882（高宽比 6.77 触发顶部拉结提示）",
+        "偏好切换生效：成本优先降低造价但利用率升高，安全冗余提升裕度（T-10/T-11）",
+        "高宽比 >6.0 自动计入顶部拉结件并写入提示（T-12）；无可行方案时区分 NO_BAYS / NO_LAYOUT / NO_SECTION 并给量化原因"
+      ],
+      "tests": ["T-06", "T-07", "T-08", "T-10", "T-11", "T-12", "T-16", "T-17", "T-18", "T-23"],
+      "evidence": ["src/core/optimizer.js", "docs/evidence/screenshots/01_initial_overview.png", "docs/evidence/screenshots/09_coldchain_warning.png"]
+    },
+    {
+      "id": "T-009",
+      "title": "BOM 工程量清单与造价模型（CSV 导出）",
+      "phase": "S2 规则与内核",
+      "week": 2,
+      "owner": "P1",
+      "support": "P3",
+      "priority": "P1",
+      "status": "done",
+      "completedAt": "2026-12-07",
+      "deliverables": ["src/core/bom.js", "docs/design/rules.md#造价与-bom"],
+      "acceptance": [
+        "BOM 覆盖立柱、横梁、框架斜撑组件、地脚膨胀螺栓、横梁安全销、立柱防撞护栏 6 类构件，数量由几何推导而非拍脑袋（高宽比超限时斜撑组件内含顶部拉结）",
+        "明细重量/合价之和与方案总重、总造价逐项一致（T-09）",
+        "bomToCSV 输出 UTF-8 BOM + 表头 + 明细 + 合计行（T-22）"
+      ],
+      "tests": ["T-09", "T-10", "T-22"],
+      "evidence": ["src/core/bom.js", "docs/evidence/exports/BOM.csv", "docs/evidence/screenshots/03_bom.png"]
+    },
+    {
+      "id": "T-010",
+      "title": "需求解析智能体：场景预设 + 一句话自然语言需求解析",
+      "phase": "S3 智能体编排",
+      "week": 2,
+      "owner": "P0",
+      "support": "P2",
+      "priority": "P1",
+      "status": "done",
+      "completedAt": "2026-12-08",
+      "deliverables": ["src/agents/requirementAgent.js"],
+      "acceptance": [
+        "4 个场景预设：电商常温仓 / 制造原料库 / 冷链仓 / 微型门店仓",
+        "parseRequirementText 识别仓库长宽高(m)、托盘尺寸(mm)、单托重量(t/kg)、目标库位、搬运设备、通道宽度、偏好，并返回逐字段解析说明",
+        "mergeInput 只覆盖识别出的字段，未识别字段保持原值（T-21）；非法数值原样交给校验拦截（T-15）"
+      ],
+      "tests": ["T-20", "T-21", "T-15"],
+      "evidence": ["src/agents/requirementAgent.js", "docs/evidence/screenshots/10_nl_parsed.png"]
+    },
+    {
+      "id": "T-011",
+      "title": "编排智能体与确定性溯源（REQ→LAYOUT→CHECK→OPT→REVIEW）",
+      "phase": "S3 智能体编排",
+      "week": 2,
+      "owner": "P0",
+      "support": "P1",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-09",
+      "deliverables": ["src/agents/orchestrator.js", "docs/design/adr/003-multi-agent-structured-handoff.md"],
+      "acceptance": [
+        "5 个智能体各持结构化 JSON 输入/输出交接，任一失败即短路并透传失败码与量化原因",
+        "traceId = RF- + fnv1a(输入规范化 JSON + 方案 id + 规则版本)，默认场景恒为 RF-b3d7cb10，重复运行完全一致（T-13）",
+        "流水线 trace 记录每个节点的耗时、规则编号与决策摘要，日志页可逐条查看"
+      ],
+      "tests": ["T-06", "T-13", "T-14"],
+      "evidence": ["src/agents/orchestrator.js", "docs/evidence/screenshots/04_agent_log.png"]
+    },
+    {
+      "id": "T-012",
+      "title": "评审智能体与人在回路审批状态机",
+      "phase": "S3 智能体编排",
+      "week": 2,
+      "owner": "P0",
+      "support": "P2",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-10",
+      "deliverables": ["src/agents/orchestrator.js", "src/ui/app.js", "docs/design/adr/005-traceability-human-in-loop.md"],
+      "acceptance": [
+        "评审智能体独立复核 6 项强制规则并给出 verdict=pending_human_approval，不自动放行（T-14）",
+        "工程师填写姓名 + 岗位 + 勾选复核确认后状态变为已审批，审批记录写入界面、方案书与溯源包",
+        "切换方案或重新设计自动清空审批，需重新审批"
+      ],
+      "tests": ["T-14"],
+      "evidence": ["docs/evidence/screenshots/11_approval_modal.png", "docs/evidence/screenshots/12_approved.png", "docs/evidence/screenshots/13_approved_log.png"]
+    },
+    {
+      "id": "T-013",
+      "title": "Three.js 参数化三维场景（InstancedMesh 实例化渲染）",
+      "phase": "S4 可视化与交互",
+      "week": 3,
+      "owner": "P2",
+      "support": "P0",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-10",
+      "deliverables": ["src/ui/scene.js", "docs/design/adr/004-rendering-and-instancing.md"],
+      "acceptance": [
+        "立柱 / 横梁 / 斜撑 / 托盘 / 货物 / 护角 / 拉结按构件类别各用 InstancedMesh 渲染，默认 3 层方案在桌面 Chrome 可流畅旋转缩放",
+        "视口含库区边界线、通道条带、地面网格与方向标识，正/侧/顶/等轴/重置 5 个视角按钮可用",
+        "WebGL 不可用时降级为空态提示而非白屏"
+      ],
+      "tests": [],
+      "evidence": ["src/ui/scene.js", "docs/evidence/screenshots/01_initial_overview.png", "docs/evidence/screenshots/07_front_view.png"]
+    },
+    {
+      "id": "T-014",
+      "title": "视口交互：构件拾取、应力着色、层间分解",
+      "phase": "S4 可视化与交互",
+      "week": 3,
+      "owner": "P2",
+      "support": "P0",
+      "priority": "P1",
+      "status": "done",
+      "completedAt": "2026-12-11",
+      "deliverables": ["src/ui/scene.js", "src/ui/app.js"],
+      "acceptance": [
+        "点击任一构件弹出拾取卡片（类型、规格、区块/排/组/层、跨度与利用率），拖拽旋转不误触发拾取",
+        "应力着色按利用率分档着色并显示图例；层间分解滑杆仅做展示偏移，不改变几何与 BOM",
+        "切换方案或重新设计后视口同步更新并复位相机选项生效"
+      ],
+      "tests": [],
+      "evidence": ["docs/evidence/screenshots/05_stress_coloring.png", "docs/evidence/screenshots/06_exploded_layers.png", "docs/evidence/screenshots/08_member_pick.png"]
+    },
+    {
+      "id": "T-015",
+      "title": "结果面板：方案对比 / 校核明细 / BOM / 智能体日志 / 失败空态",
+      "phase": "S4 可视化与交互",
+      "week": 3,
+      "owner": "P2",
+      "support": "P3",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-11",
+      "deliverables": ["index.html", "assets/app.css", "src/ui/app.js"],
+      "acceptance": [
+        "顶部五节点流水线高亮当前节点，KPI 条显示库位数、用钢量、造价、最大利用率、高宽比",
+        "方案/校核/清单/日志四个标签页数据一致；校核页逐项列出计算值、限值、利用率与规则编号",
+        "非法输入与空间不足在表单顶部与视口空态同时给出可读原因，且不产生半成品方案（页面截图 15/16 为证）"
+      ],
+      "tests": ["T-15", "T-16", "T-17", "T-18"],
+      "evidence": ["index.html", "assets/app.css", "docs/evidence/screenshots/02_checks.png", "docs/evidence/screenshots/03_bom.png", "docs/evidence/screenshots/15_invalid_input.png", "docs/evidence/screenshots/16_no_layout.png"]
+    },
+    {
+      "id": "T-016",
+      "title": "导出与打印：方案书 Markdown、BOM CSV、溯源包 JSON、打印版 PDF",
+      "phase": "S4 可视化与交互",
+      "week": 3,
+      "owner": "P2",
+      "support": "P3",
+      "priority": "P1",
+      "status": "done",
+      "completedAt": "2026-12-12",
+      "deliverables": ["src/ui/report.js", "docs/evidence/exports/方案书.md", "docs/evidence/exports/BOM.csv", "docs/evidence/exports/溯源包.json"],
+      "acceptance": [
+        "方案书含输入、方案对比、推荐理由、校核算式、BOM 汇总、审批信息、依据与免责声明（样例 2994 字符）",
+        "溯源包 JSON 含输入、几何、三套方案、traceId、规则版本、决策链与审批记录，可脱离界面复算",
+        "打印版方案书在 @media print 下隐藏应用界面、仅输出文档并带审批印章位"
+      ],
+      "tests": ["T-22"],
+      "evidence": ["src/ui/report.js", "docs/evidence/exports/方案书.md", "docs/evidence/exports/BOM.csv", "docs/evidence/exports/溯源包.json"]
+    },
+    {
+      "id": "T-017",
+      "title": "构建脚本与零依赖静态站点（esbuild 单文件打包 + 本地预览服务）",
+      "phase": "S5 工程化与测试",
+      "week": 3,
+      "owner": "P3",
+      "support": "P2",
+      "priority": "P1",
+      "status": "done",
+      "completedAt": "2026-12-12",
+      "deliverables": ["scripts/build.mjs", "scripts/serve.mjs", "package.json", "site/"],
+      "acceptance": [
+        "npm run build 产出 dist/app.bundle.js 并组装 site/（index.html + assets + dist），无需服务端即可运行",
+        "npm run serve 以零依赖 Node HTTP 服务在 5173 端口提供本地预览",
+        "site/ 目录可被任一静态托管直接发布"
+      ],
+      "tests": [],
+      "evidence": ["scripts/build.mjs", "scripts/serve.mjs", "package.json"]
+    },
+    {
+      "id": "T-018",
+      "title": "内核自动化测试集（24 条基准用例）",
+      "phase": "S5 工程化与测试",
+      "week": 3,
+      "owner": "P1",
+      "support": "P0",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-13",
+      "deliverables": ["tests/run_tests.mjs", "docs/tests.md", "docs/evidence/test-result.json", "docs/evidence/test-run.log"],
+      "acceptance": [
+        "24 条用例全部通过（24/24，失败 0），覆盖规则常量、几何、力学、优化、BOM、可复现、失败路径、NL 解析、CSV",
+        "任一失败以非零退出码结束，结果写入 docs/evidence/test-result.json 与 test-run.log",
+        "测试仅依赖纯函数内核，不依赖浏览器与网络，可在干净机器 npm test 复跑"
+      ],
+      "tests": ["T-01", "T-02", "T-03", "T-04", "T-05", "T-06", "T-07", "T-08", "T-09", "T-10", "T-11", "T-12", "T-13", "T-14", "T-15", "T-16", "T-17", "T-18", "T-19", "T-20", "T-21", "T-22", "T-23", "T-24"],
+      "evidence": ["docs/evidence/test-result.json", "docs/evidence/test-run.log"]
+    },
+    {
+      "id": "T-019",
+      "title": "真实浏览器 UI 冒烟测试（21 项交互检查 + 截图证据）",
+      "phase": "S5 工程化与测试",
+      "week": 3,
+      "owner": "P3",
+      "support": "P2",
+      "priority": "P1",
+      "status": "done",
+      "completedAt": "2026-12-13",
+      "deliverables": ["scripts/ui_check.mjs", "docs/evidence/ui-check-result.json", "docs/evidence/screenshots/"],
+      "acceptance": [
+        "Playwright-core 驱动本机 Chrome 完成 21 项真实页面交互检查，21/21 通过，全程无未捕获页面错误",
+        "覆盖首屏自动设计、标签页、方案切换、应力着色、构件拾取、冷链预设高宽比提示、NL 解析、审批、三类导出、打印、规则库、非法输入、NO_LAYOUT 与恢复默认",
+        "检查过程自动落盘 16 张关键页面截图与 3 份导出样例作为验收证据"
+      ],
+      "tests": [],
+      "evidence": ["docs/evidence/ui-check-result.json", "docs/evidence/screenshots/01_initial_overview.png", "docs/evidence/screenshots/14_rules_modal.png", "docs/evidence/exports/方案书.md"]
+    },
+    {
+      "id": "T-020",
+      "title": "设计文档体系：架构设计、规则手册、5 篇 ADR、README 与项目说明",
+      "phase": "S5 工程化与测试",
+      "week": 3,
+      "owner": "P0",
+      "support": "P1",
+      "priority": "P1",
+      "status": "done",
+      "completedAt": "2026-12-14",
+      "deliverables": ["docs/design/design.md", "docs/design/rules.md", "docs/design/adr/001-scope-selective-racking.md", "docs/design/adr/002-deterministic-pure-core.md", "docs/design/adr/003-multi-agent-structured-handoff.md", "docs/design/adr/004-rendering-and-instancing.md", "docs/design/adr/005-traceability-human-in-loop.md", "README.md", "项目说明.md", "LICENSE"],
+      "acceptance": [
+        "design.md 含模块边界、5 条接口契约（字段表）与默认场景真实数值，改动流程清晰",
+        "rules.md 含 16 条规则、截面库参数表、计算公式、默认场景手算示例与假设声明",
+        "5 篇 ADR 分别记录范围取舍、确定性内核、结构化交接、实例化渲染、溯源与人在回路；README 与项目说明覆盖在线地址、快速开始、目录导航、团队分工与依据声明"
+      ],
+      "tests": [],
+      "evidence": ["docs/design/design.md", "docs/design/rules.md", "docs/design/adr/001-scope-selective-racking.md", "docs/design/adr/002-deterministic-pure-core.md", "docs/design/adr/003-multi-agent-structured-handoff.md", "docs/design/adr/004-rendering-and-instancing.md", "docs/design/adr/005-traceability-human-in-loop.md"]
+    },
+    {
+      "id": "T-021",
+      "title": "在线部署与访问验证（公开分享链接）",
+      "phase": "S6 评审与交付",
+      "week": 4,
+      "owner": "P3",
+      "support": "P0",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-15",
+      "deliverables": ["site/", "docs/deploy.md"],
+      "acceptance": [
+        "静态站点 site/ 发布为公开链接 https://rackforge-design.app.workbuddy.host/?sharecode=O73HH6MBR2，无需登录即可访问",
+        "在线版本与本地 5173 构建同源同 bundle，首屏自动完成默认场景设计",
+        "部署与下线方式、管理入口写入 docs/deploy.md 与 README"
+      ],
+      "tests": [],
+      "evidence": ["site/index.html", "docs/deploy.md"]
+    },
+    {
+      "id": "T-022",
+      "title": "独立评审与缺陷闭环（带文件行号的问题清单）",
+      "phase": "S6 评审与交付",
+      "week": 4,
+      "owner": "P4（P0/P3 轮值）",
+      "support": "P1/P2",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-15",
+      "deliverables": ["docs/review/2026-12-15.md"],
+      "acceptance": [
+        "评审只审不改：按规格、任务、改动、证据四项检查，问题带严重度、文件行号、责任人与修复状态",
+        "所有阻断/高严重度问题均已修复并复测（含 APPROVED、PHONE 等遗留项的处置结论）",
+        "评审结论给出可交付判定并关联 G3 门禁"
+      ],
+      "tests": [],
+      "evidence": ["docs/review/2026-12-15.md"]
+    },
+    {
+      "id": "T-023",
+      "title": "答辩 PPT 与现场演示脚本",
+      "phase": "S6 评审与交付",
+      "week": 4,
+      "owner": "P0",
+      "support": "P2/P3",
+      "priority": "P1",
+      "status": "done",
+      "completedAt": "2026-12-15",
+      "deliverables": ["docs/presentation/RACKFORGE-答辩.pptx", "docs/presentation/演示脚本.md"],
+      "acceptance": [
+        "PPT 覆盖背景与痛点、方案定位、规则库与内核、多智能体流水线、三维界面、测试与部署、团队分工与迭代反思",
+        "演示脚本按分钟编排：默认场景 → 一句话需求 → 校核/应力 → 审批 → 导出 → 失败路径演示，并附常见提问应答",
+        "PPT 内数据与 test-result.json / ui-check-result.json 一致"
+      ],
+      "tests": [],
+      "evidence": ["docs/presentation/RACKFORGE-答辩.pptx", "docs/presentation/演示脚本.md"]
+    },
+    {
+      "id": "T-024",
+      "title": "个人设计报告（4 份）与团队交接归档",
+      "phase": "S6 评审与交付",
+      "week": 4,
+      "owner": "P0",
+      "support": "P1/P2/P3",
+      "priority": "P0",
+      "status": "done",
+      "completedAt": "2026-12-15",
+      "deliverables": ["docs/reports/P0-主控架构-个人设计报告.docx", "docs/reports/P1-设计内核-个人设计报告.docx", "docs/reports/P2-交互前端-个人设计报告.docx", "docs/reports/P3-平台数据-个人设计报告.docx", "docs/handoffs/2026-12-01-kickoff.md", "docs/handoffs/2026-12-15-integration.md"],
+      "acceptance": [
+        "每份报告明确区分团队共同成果与本人独立完成的工作、关键决策、证据位置与反思",
+        "启动会交接含目标、范围、角色、契约、里程碑与门禁；集成验收交接含交付清单、验收结论与遗留事项",
+        "4 份报告格式统一（Word .docx），可独立打印提交"
+      ],
+      "tests": [],
+      "evidence": ["docs/reports/", "docs/handoffs/2026-12-01-kickoff.md", "docs/handoffs/2026-12-15-integration.md"]
+    }
+  ]
+}
