@@ -85,7 +85,21 @@ npm test && npm run build      # 先保证测试通过并重新生成 site/
 - [ ] 非法输入与空间不足场景给出可读原因（不白屏）
 - [ ] 浏览器控制台无未捕获错误
 
-## 6. 常见问题
+## 6. 离线使用（免服务器 / 无网络）
+
+适合没有网络或不允许安装 Node 的答辩电脑、评审电脑：
+
+```bash
+npm run build && npm run pack:offline   # 产出 dist/RACKFORGE-离线版.zip
+```
+
+- 压缩包内容（解压后目录 `RACKFORGE-offline/`）：`index.html`、`assets/app.css`、`dist/app.bundle.js`（588,143 B 单文件 IIFE）、`README-offline.txt`（使用说明与声明）。整包约 170 KB。
+- 使用方式：完整解压后双击 `index.html`，推荐 Chrome / Edge（需 WebGL2）。无需联网、无需 Node、无需账号；所有计算、三维视口、审批、导出方案书 / CSV / 溯源包与打印均在本地完成。
+- 数据只保存在当前页面内存：关闭或刷新前先导出；离线包不含任何外部请求，`docs/evidence/screenshots/17_offline_file_protocol.png` 为 `file://` 直接打开（未开启任何放宽标志）的实测截图，首屏 `RF-b3d7cb10`、三方案、0 页面错误，并成功导出 `RACKFORGE-方案书-RF-b3d7cb10-方案A.md`。
+- 若双击空白：确认 `index.html`、`assets/`、`dist/` 位于同一目录；或在该目录执行 `npx serve` / `python -m http.server 8080` 后访问 `http://localhost:8080/`。
+- `site/`、`dist/` 在 `.gitignore` 中，离线包不进版本库，任何时候都可由 `npm run build && npm run pack:offline` 重建。
+
+## 7. 常见问题
 
 | 现象 | 原因 | 处理 |
 |---|---|---|

@@ -58,6 +58,8 @@ npm run serve        # 本地预览 http://127.0.0.1:5173/
 可选：`npm run ui-check` 用本机 Chrome 做 21 项真实页面交互冒烟测试（需已启动 `npm run serve`，截图写入 `docs/evidence/screenshots/`）；`npm run evidence` 依据任务清单与测试结果重新生成 24 份验收证据卡 `docs/evidence/T-0xx.md`。
 
 > 也可以 `npm run build` 后直接双击 `site/index.html` 打开——打包产物为单文件 IIFE，无跨域模块加载依赖；或直接访问在线地址。
+>
+> **离线包**：`npm run pack:offline` 把 `site/` 打成 `dist/RACKFORGE-离线版.zip`（解压后双击 `index.html` 即可在无网络电脑上完整使用，含导出与打印）；已用 file:// 实测，见 `docs/evidence/screenshots/17_offline_file_protocol.png`。
 
 ---
 
@@ -93,7 +95,7 @@ rackforge/
 │   ├── agents/    requirementAgent.js orchestrator.js
 │   └── ui/        scene.js app.js report.js
 ├── tests/run_tests.mjs            # 24 条 Node 测试
-├── scripts/       build.mjs serve.mjs ui_check.mjs gen_evidence.mjs gen_ppt.py gen_reports.py
+├── scripts/       build.mjs serve.mjs ui_check.mjs gen_evidence.mjs gen_ppt.py gen_reports.py pack_offline.py
 ├── docs/          specs / design / tasks / evidence / review / handoffs / reports / presentation
 ├── 项目说明.md · README.md · LICENSE
 ```

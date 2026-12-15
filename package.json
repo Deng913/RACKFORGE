@@ -9,7 +9,8 @@
     "test": "node tests/run_tests.mjs",
     "serve": "node scripts/serve.mjs",
     "ui-check": "node scripts/ui_check.mjs",
-    "evidence": "node scripts/gen_evidence.mjs"
+    "evidence": "node scripts/gen_evidence.mjs",
+    "pack:offline": "python scripts/pack_offline.py"
   },
   "keywords": [
     "warehouse-racking",
